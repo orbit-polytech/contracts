@@ -12,7 +12,7 @@ permissions:
 jobs:
   validate:
     name: Lint, Format and Verify Contracts
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, orbit-linux]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
