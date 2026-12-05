@@ -24,6 +24,16 @@ class ScheduleServiceStub(object):
                 request_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleRequest.SerializeToString,
                 response_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleResponse.FromString,
                 _registered_method=True)
+        self.FindTeacher = channel.unary_unary(
+                '/orbit.schedule.v1.ScheduleService/FindTeacher',
+                request_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherRequest.SerializeToString,
+                response_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherResponse.FromString,
+                _registered_method=True)
+        self.FindFreeRooms = channel.unary_unary(
+                '/orbit.schedule.v1.ScheduleService/FindFreeRooms',
+                request_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsRequest.SerializeToString,
+                response_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsResponse.FromString,
+                _registered_method=True)
 
 
 class ScheduleServiceServicer(object):
@@ -41,6 +51,18 @@ class ScheduleServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def FindTeacher(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FindFreeRooms(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ScheduleServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -53,6 +75,16 @@ def add_ScheduleServiceServicer_to_server(servicer, server):
                     servicer.GetGroupSchedule,
                     request_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleRequest.FromString,
                     response_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleResponse.SerializeToString,
+            ),
+            'FindTeacher': grpc.unary_unary_rpc_method_handler(
+                    servicer.FindTeacher,
+                    request_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherRequest.FromString,
+                    response_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherResponse.SerializeToString,
+            ),
+            'FindFreeRooms': grpc.unary_unary_rpc_method_handler(
+                    servicer.FindFreeRooms,
+                    request_deserializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsRequest.FromString,
+                    response_serializer=orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -109,6 +141,60 @@ class ScheduleService(object):
             '/orbit.schedule.v1.ScheduleService/GetGroupSchedule',
             orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleRequest.SerializeToString,
             orbit_dot_schedule_dot_v1_dot_schedule__pb2.GetGroupScheduleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def FindTeacher(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/orbit.schedule.v1.ScheduleService/FindTeacher',
+            orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherRequest.SerializeToString,
+            orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindTeacherResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def FindFreeRooms(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/orbit.schedule.v1.ScheduleService/FindFreeRooms',
+            orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsRequest.SerializeToString,
+            orbit_dot_schedule_dot_v1_dot_schedule__pb2.FindFreeRoomsResponse.FromString,
             options,
             channel_credentials,
             insecure,
