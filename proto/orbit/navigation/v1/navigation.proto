@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package orbit.navigation.v1;
+
+option go_package = "github.com/orbit-polytech/contracts/gen/go/orbit/navigation/v1;navigationv1";
+
+service NavigationService {
+  rpc ResolveLocation(ResolveLocationRequest) returns (ResolveLocationResponse);
+  rpc BuildRoute(BuildRouteRequest) returns (BuildRouteResponse);
+  rpc ListCampuses(ListCampusesRequest) returns (ListCampusesResponse);
+  rpc SearchPOI(SearchPOIRequest) returns (SearchPOIResponse);
+}
+
+message GeoPoint {
+  double lat = 1;
+  double lon = 2;
+}
+
+message ExternalLinks {
+  string yandex_maps_url = 1;
+  string dgis_url = 2;
+  string mpunav_url = 3;
+}
+
+message MetroAccess {
+  string station = 1;
+  string line = 2;
+  string exit_hint = 3;
+  string transit_hint = 4;
+  int32 walk_minutes = 5;
+}
+
+message CampusInfo {
+  string id = 1;
+  string short_code = 2;
+  string name = 3;
+  string address = 4;
+  GeoPoint geo = 5;
+  repeated string buildings = 6;
+  repeated MetroAccess metro_access = 7;
+  ExternalLinks links = 8;
+  bool has_indoor_graph = 9;
+}
+
+message POIInfo {
+  string id = 1;
+  string campus_id = 2;
+  string name = 3;
+  string category = 4;
+  string building = 5;
+  int32 floor = 6;
+  string room = 7;
+  string schedule_hours = 8;
+  string phone = 9;
+  string email = 10;
+  string note = 11;
+  ExternalLinks links = 12;
+}
+
+message ResolvedLocation {
+  bool found = 1;
+  string status = 2;
+  string normalized_code = 3;
+  CampusInfo campus = 4;
+  string building = 5;
+  int32 floor = 6;
+  string room = 7;
+  POIInfo poi = 8;
+  ExternalLinks links = 9;
+  string message = 10;
+}
+
+message RouteStep {
+  int32 order = 1;
+  string kind = 2;
+  string instruction = 3;
+  string building = 4;
+  int32 floor = 5;
+  int32 estimated_minutes = 6;
+}
+
+message ResolveLocationRequest {
+  string query = 1;
+  string campus_hint = 2;
+}
+
+message ResolveLocationResponse {
+  ResolvedLocation location = 1;
+}
+
+message BuildRouteRequest {
+  string target_query = 1;
+  string from_query = 2;
+  string campus_hint = 3;
+  bool prefer_indoor = 4;
+}
+
+message BuildRouteResponse {
+  bool found = 1;
+  string status = 2;
+  ResolvedLocation destination = 3;
+  ResolvedLocation origin = 4;
+  repeated RouteStep steps = 5;
+  int32 total_minutes = 6;
+  bool has_indoor_route = 7;
+  ExternalLinks links = 8;
+  string summary = 9;
+  string warning = 10;
+}
+
+message ListCampusesRequest {}
+
+message ListCampusesResponse {
+  repeated CampusInfo campuses = 1;
+}
+
+message SearchPOIRequest {
+  string query = 1;
+  string campus_id = 2;
+  string category = 3;
+  int32 limit = 4;
+}
+
+message SearchPOIResponse {
+  repeated POIInfo items = 1;
+}
