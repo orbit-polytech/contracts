@@ -10,10 +10,7 @@ from google.protobuf import runtime_version as _runtime_version
 from google.protobuf import symbol_database as _symbol_database
 from google.protobuf.internal import builder as _builder
 _runtime_version.ValidateProtobufRuntimeVersion(
-    _runtime_version.Domain.PUBLIC,
-    5,
-    29,
-    3,
+    _runtime_version.Domain.PUBLIC,$13,
     '',
     'orbit/schedule/v1/schedule.proto'
 )
@@ -25,7 +22,7 @@ _sym_db = _symbol_database.Default()
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n orbit/schedule/v1/schedule.proto\x12\x11orbit.schedule.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"A\n\x13SearchGroupsRequest\x12\x14\n\x05query\x18\x01 \x01(\tR\x05query\x12\x14\n\x05limit\x18\x02 \x01(\x05R\x05limit\"L\n\x14SearchGroupsResponse\x12\x34\n\x06groups\x18\x01 \x03(\x0b\x32\x1c.orbit.schedule.v1.GroupItemR\x06groups\"\x85\x01\n\tGroupItem\x12\x14\n\x05title\x18\x01 \x01(\tR\x05title\x12\x30\n\x14has_regular_schedule\x18\x02 \x01(\x08R\x12hasRegularSchedule\x12\x30\n\x14has_session_schedule\x18\x03 \x01(\x08R\x12hasSessionSchedule\"p\n\x17GetGroupScheduleRequest\x12\x1f\n\x0bgroup_title\x18\x01 \x01(\tR\ngroupTitle\x12\x1b\n\tdate_from\x18\x02 \x01(\tR\x08\x64\x61teFrom\x12\x17\n\x07\x64\x61te_to\x18\x03 \x01(\tR\x06\x64\x61teTo\"\xa6\x02\n\x18GetGroupScheduleResponse\x12\x1f\n\x0bgroup_title\x18\x01 \x01(\tR\ngroupTitle\x12!\n\x0c\x65vening_type\x18\x02 \x01(\x05R\x0b\x65veningType\x12?\n\x08metadata\x18\x03 \x01(\x0b\x32#.orbit.schedule.v1.ScheduleMetadataR\x08metadata\x12\x32\n\x04\x64\x61ys\x18\x04 \x03(\x0b\x32\x1e.orbit.schedule.v1.DayScheduleR\x04\x64\x61ys\x12\x1b\n\ttime_zone\x18\x05 \x01(\tR\x08timeZone\x12\x1b\n\tdate_from\x18\x06 \x01(\tR\x08\x64\x61teFrom\x12\x17\n\x07\x64\x61te_to\x18\x07 \x01(\tR\x06\x64\x61teTo\"\xba\x02\n\x10ScheduleMetadata\x12\x42\n\x0flast_checked_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\rlastCheckedAt\x12\x42\n\x0flast_updated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\rlastUpdatedAt\x12\x19\n\x08is_stale\x18\x03 \x01(\x08R\x07isStale\x12\x39\n\x06status\x18\x04 \x01(\x0e\x32!.orbit.schedule.v1.ScheduleStatusR\x06status\x12%\n\x0epublished_from\x18\x05 \x01(\tR\rpublishedFrom\x12!\n\x0cpublished_to\x18\x06 \x01(\tR\x0bpublishedTo\"v\n\x0b\x44\x61ySchedule\x12\x12\n\x04\x64\x61te\x18\x01 \x01(\tR\x04\x64\x61te\x12\x1e\n\x0b\x64\x61y_of_week\x18\x02 \x01(\x05R\tdayOfWeek\x12\x33\n\x07lessons\x18\x03 \x03(\x0b\x32\x19.orbit.schedule.v1.LessonR\x07lessons\"\xd1\x02\n\x06Lesson\x12\x18\n\x07subject\x18\x01 \x01(\tR\x07subject\x12\x12\n\x04type\x18\x02 \x01(\tR\x04type\x12\x1f\n\x0bslot_number\x18\x03 \x01(\x05R\nslotNumber\x12\x1d\n\nstart_time\x18\x04 \x01(\tR\tstartTime\x12\x19\n\x08\x65nd_time\x18\x05 \x01(\tR\x07\x65ndTime\x12\x1a\n\x08location\x18\x06 \x01(\tR\x08location\x12?\n\x0b\x61uditoriums\x18\x07 \x03(\x0b\x32\x1d.orbit.schedule.v1.AuditoriumR\x0b\x61uditoriums\x12\x36\n\x08teachers\x18\x08 \x03(\x0b\x32\x1a.orbit.schedule.v1.TeacherR\x08teachers\x12\x15\n\x06\x65_link\x18\t \x01(\tR\x05\x65Link\x12\x12\n\x04week\x18\n \x01(\tR\x04week\"O\n\nAuditorium\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12\x17\n\x07web_url\x18\x02 \x01(\tR\x06webUrl\x12\x14\n\x05\x63olor\x18\x03 \x01(\tR\x05\x63olor\"-\n\x07Teacher\x12\x0e\n\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name*n\n\x0eScheduleStatus\x12\x1f\n\x1bSCHEDULE_STATUS_UNSPECIFIED\x10\x00\x12\x19\n\x15SCHEDULE_STATUS_READY\x10\x01\x12 \n\x1cSCHEDULE_STATUS_PENDING_SYNC\x10\x02\x32\xdf\x01\n\x0fScheduleService\x12_\n\x0cSearchGroups\x12&.orbit.schedule.v1.SearchGroupsRequest\x1a\'.orbit.schedule.v1.SearchGroupsResponse\x12k\n\x10GetGroupSchedule\x12*.orbit.schedule.v1.GetGroupScheduleRequest\x1a+.orbit.schedule.v1.GetGroupScheduleResponseBIZGgithub.com/orbit-polytech/contracts/gen/go/orbit/schedule/v1;schedulev1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n orbit/schedule/v1/schedule.proto\x12\x11orbit.schedule.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"3\n\x13SearchGroupsRequest\x12\r\n\x05query\x18\x01 \x01(\t\x12\r\n\x05limit\x18\x02 \x01(\x05\"D\n\x14SearchGroupsResponse\x12,\n\x06groups\x18\x01 \x03(\x0b\x32\x1c.orbit.schedule.v1.GroupItem\"V\n\tGroupItem\x12\r\n\x05title\x18\x01 \x01(\t\x12\x1c\n\x14has_regular_schedule\x18\x02 \x01(\x08\x12\x1c\n\x14has_session_schedule\x18\x03 \x01(\x08\"R\n\x17GetGroupScheduleRequest\x12\x13\n\x0bgroup_title\x18\x01 \x01(\t\x12\x11\n\tdate_from\x18\x02 \x01(\t\x12\x0f\n\x07\x64\x61te_to\x18\x03 \x01(\t\"\xe1\x01\n\x18GetGroupScheduleResponse\x12\x13\n\x0bgroup_title\x18\x01 \x01(\t\x12\x14\n\x0c\x65vening_type\x18\x02 \x01(\x05\x12\x35\n\x08metadata\x18\x03 \x01(\x0b\x32#.orbit.schedule.v1.ScheduleMetadata\x12,\n\x04\x64\x61ys\x18\x04 \x03(\x0b\x32\x1e.orbit.schedule.v1.DaySchedule\x12\x11\n\ttime_zone\x18\x05 \x01(\t\x12\x11\n\tdate_from\x18\x06 \x01(\t\x12\x0f\n\x07\x64\x61te_to\x18\x07 \x01(\t\"\xef\x01\n\x10ScheduleMetadata\x12\x33\n\x0flast_checked_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x33\n\x0flast_updated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x10\n\x08is_stale\x18\x03 \x01(\x08\x12\x31\n\x06status\x18\x04 \x01(\x0e\x32!.orbit.schedule.v1.ScheduleStatus\x12\x16\n\x0epublished_from\x18\x05 \x01(\t\x12\x14\n\x0cpublished_to\x18\x06 \x01(\t\"\\\n\x0b\x44\x61ySchedule\x12\x0c\n\x04\x64\x61te\x18\x01 \x01(\t\x12\x13\n\x0b\x64\x61y_of_week\x18\x02 \x01(\x05\x12*\n\x07lessons\x18\x03 \x03(\x0b\x32\x19.orbit.schedule.v1.Lesson\"\xf4\x01\n\x06Lesson\x12\x0f\n\x07subject\x18\x01 \x01(\t\x12\x0c\n\x04type\x18\x02 \x01(\t\x12\x13\n\x0bslot_number\x18\x03 \x01(\x05\x12\x12\n\nstart_time\x18\x04 \x01(\t\x12\x10\n\x08\x65nd_time\x18\x05 \x01(\t\x12\x10\n\x08location\x18\x06 \x01(\t\x12\x32\n\x0b\x61uditoriums\x18\x07 \x03(\x0b\x32\x1d.orbit.schedule.v1.Auditorium\x12,\n\x08teachers\x18\x08 \x03(\x0b\x32\x1a.orbit.schedule.v1.Teacher\x12\x0e\n\x06\x65_link\x18\t \x01(\t\x12\x0c\n\x04week\x18\n \x01(\t\":\n\nAuditorium\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07web_url\x18\x02 \x01(\t\x12\r\n\x05\x63olor\x18\x03 \x01(\t\"#\n\x07Teacher\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0c\n\x04name\x18\x02 \x01(\t\"@\n\x12\x46indTeacherRequest\x12\r\n\x05query\x18\x01 \x01(\t\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\t\x12\r\n\x05limit\x18\x03 \x01(\x05\"\xbb\x01\n\rTeacherLesson\x12\x14\n\x0cteacher_name\x18\x01 \x01(\t\x12\x13\n\x0bgroup_title\x18\x02 \x01(\t\x12\x0f\n\x07subject\x18\x03 \x01(\t\x12\x0c\n\x04type\x18\x04 \x01(\t\x12\x13\n\x0bslot_number\x18\x05 \x01(\x05\x12\x12\n\nstart_time\x18\x06 \x01(\t\x12\x10\n\x08\x65nd_time\x18\x07 \x01(\t\x12\x10\n\x08location\x18\x08 \x01(\t\x12\x13\n\x0b\x61uditoriums\x18\t \x03(\t\"V\n\x13\x46indTeacherResponse\x12\x0c\n\x04\x64\x61te\x18\x01 \x01(\t\x12\x31\n\x07lessons\x18\x02 \x03(\x0b\x32 .orbit.schedule.v1.TeacherLesson\"^\n\x14\x46indFreeRoomsRequest\x12\x14\n\x0c\x63\x61mpus_query\x18\x01 \x01(\t\x12\x0c\n\x04\x64\x61te\x18\x02 \x01(\t\x12\x13\n\x0bslot_number\x18\x03 \x01(\x05\x12\r\n\x05limit\x18\x04 \x01(\x05\"j\n\x08\x46reeRoom\x12\x11\n\troom_name\x18\x01 \x01(\t\x12\x10\n\x08location\x18\x02 \x01(\t\x12\x13\n\x0bslot_number\x18\x03 \x01(\x05\x12\x12\n\nstart_time\x18\x04 \x01(\t\x12\x10\n\x08\x65nd_time\x18\x05 \x01(\t\"f\n\x15\x46indFreeRoomsResponse\x12\x0c\n\x04\x64\x61te\x18\x01 \x01(\t\x12\x13\n\x0bslot_number\x18\x02 \x01(\x05\x12*\n\x05rooms\x18\x03 \x03(\x0b\x32\x1b.orbit.schedule.v1.FreeRoom*n\n\x0eScheduleStatus\x12\x1f\n\x1bSCHEDULE_STATUS_UNSPECIFIED\x10\x00\x12\x19\n\x15SCHEDULE_STATUS_READY\x10\x01\x12 \n\x1cSCHEDULE_STATUS_PENDING_SYNC\x10\x02\x32\xa1\x03\n\x0fScheduleService\x12_\n\x0cSearchGroups\x12&.orbit.schedule.v1.SearchGroupsRequest\x1a\'.orbit.schedule.v1.SearchGroupsResponse\x12k\n\x10GetGroupSchedule\x12*.orbit.schedule.v1.GetGroupScheduleRequest\x1a+.orbit.schedule.v1.GetGroupScheduleResponse\x12\\\n\x0b\x46indTeacher\x12%.orbit.schedule.v1.FindTeacherRequest\x1a&.orbit.schedule.v1.FindTeacherResponse\x12\x62\n\rFindFreeRooms\x12\'.orbit.schedule.v1.FindFreeRoomsRequest\x1a(.orbit.schedule.v1.FindFreeRoomsResponseBIZGgithub.com/orbit-polytech/contracts/gen/go/orbit/schedule/v1;schedulev1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,28 +30,40 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'orbit.schedule.v1.schedule_
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'ZGgithub.com/orbit-polytech/contracts/gen/go/orbit/schedule/v1;schedulev1'
-  _globals['_SCHEDULESTATUS']._serialized_start=1685
-  _globals['_SCHEDULESTATUS']._serialized_end=1795
+  _globals['_SCHEDULESTATUS']._serialized_start=1943
+  _globals['_SCHEDULESTATUS']._serialized_end=2053
   _globals['_SEARCHGROUPSREQUEST']._serialized_start=88
-  _globals['_SEARCHGROUPSREQUEST']._serialized_end=153
-  _globals['_SEARCHGROUPSRESPONSE']._serialized_start=155
-  _globals['_SEARCHGROUPSRESPONSE']._serialized_end=231
-  _globals['_GROUPITEM']._serialized_start=234
-  _globals['_GROUPITEM']._serialized_end=367
-  _globals['_GETGROUPSCHEDULEREQUEST']._serialized_start=369
-  _globals['_GETGROUPSCHEDULEREQUEST']._serialized_end=481
-  _globals['_GETGROUPSCHEDULERESPONSE']._serialized_start=484
-  _globals['_GETGROUPSCHEDULERESPONSE']._serialized_end=778
-  _globals['_SCHEDULEMETADATA']._serialized_start=781
-  _globals['_SCHEDULEMETADATA']._serialized_end=1095
-  _globals['_DAYSCHEDULE']._serialized_start=1097
-  _globals['_DAYSCHEDULE']._serialized_end=1215
-  _globals['_LESSON']._serialized_start=1218
-  _globals['_LESSON']._serialized_end=1555
-  _globals['_AUDITORIUM']._serialized_start=1557
-  _globals['_AUDITORIUM']._serialized_end=1636
-  _globals['_TEACHER']._serialized_start=1638
-  _globals['_TEACHER']._serialized_end=1683
-  _globals['_SCHEDULESERVICE']._serialized_start=1798
-  _globals['_SCHEDULESERVICE']._serialized_end=2021
+  _globals['_SEARCHGROUPSREQUEST']._serialized_end=139
+  _globals['_SEARCHGROUPSRESPONSE']._serialized_start=141
+  _globals['_SEARCHGROUPSRESPONSE']._serialized_end=209
+  _globals['_GROUPITEM']._serialized_start=211
+  _globals['_GROUPITEM']._serialized_end=297
+  _globals['_GETGROUPSCHEDULEREQUEST']._serialized_start=299
+  _globals['_GETGROUPSCHEDULEREQUEST']._serialized_end=381
+  _globals['_GETGROUPSCHEDULERESPONSE']._serialized_start=384
+  _globals['_GETGROUPSCHEDULERESPONSE']._serialized_end=609
+  _globals['_SCHEDULEMETADATA']._serialized_start=612
+  _globals['_SCHEDULEMETADATA']._serialized_end=851
+  _globals['_DAYSCHEDULE']._serialized_start=853
+  _globals['_DAYSCHEDULE']._serialized_end=945
+  _globals['_LESSON']._serialized_start=948
+  _globals['_LESSON']._serialized_end=1192
+  _globals['_AUDITORIUM']._serialized_start=1194
+  _globals['_AUDITORIUM']._serialized_end=1252
+  _globals['_TEACHER']._serialized_start=1254
+  _globals['_TEACHER']._serialized_end=1289
+  _globals['_FINDTEACHERREQUEST']._serialized_start=1291
+  _globals['_FINDTEACHERREQUEST']._serialized_end=1355
+  _globals['_TEACHERLESSON']._serialized_start=1358
+  _globals['_TEACHERLESSON']._serialized_end=1545
+  _globals['_FINDTEACHERRESPONSE']._serialized_start=1547
+  _globals['_FINDTEACHERRESPONSE']._serialized_end=1633
+  _globals['_FINDFREEROOMSREQUEST']._serialized_start=1635
+  _globals['_FINDFREEROOMSREQUEST']._serialized_end=1729
+  _globals['_FREEROOM']._serialized_start=1731
+  _globals['_FREEROOM']._serialized_end=1837
+  _globals['_FINDFREEROOMSRESPONSE']._serialized_start=1839
+  _globals['_FINDFREEROOMSRESPONSE']._serialized_end=1941
+  _globals['_SCHEDULESERVICE']._serialized_start=2056
+  _globals['_SCHEDULESERVICE']._serialized_end=2473
 # @@protoc_insertion_point(module_scope)

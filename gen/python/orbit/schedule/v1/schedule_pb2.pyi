@@ -135,3 +135,79 @@ class Teacher(_message.Message):
     id: int
     name: str
     def __init__(self, id: _Optional[int] = ..., name: _Optional[str] = ...) -> None: ...
+
+class FindTeacherRequest(_message.Message):
+    __slots__ = ("query", "date", "limit")
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    date: str
+    limit: int
+    def __init__(self, query: _Optional[str] = ..., date: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class TeacherLesson(_message.Message):
+    __slots__ = ("teacher_name", "group_title", "subject", "type", "slot_number", "start_time", "end_time", "location", "auditoriums")
+    TEACHER_NAME_FIELD_NUMBER: _ClassVar[int]
+    GROUP_TITLE_FIELD_NUMBER: _ClassVar[int]
+    SUBJECT_FIELD_NUMBER: _ClassVar[int]
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    SLOT_NUMBER_FIELD_NUMBER: _ClassVar[int]
+    START_TIME_FIELD_NUMBER: _ClassVar[int]
+    END_TIME_FIELD_NUMBER: _ClassVar[int]
+    LOCATION_FIELD_NUMBER: _ClassVar[int]
+    AUDITORIUMS_FIELD_NUMBER: _ClassVar[int]
+    teacher_name: str
+    group_title: str
+    subject: str
+    type: str
+    slot_number: int
+    start_time: str
+    end_time: str
+    location: str
+    auditoriums: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, teacher_name: _Optional[str] = ..., group_title: _Optional[str] = ..., subject: _Optional[str] = ..., type: _Optional[str] = ..., slot_number: _Optional[int] = ..., start_time: _Optional[str] = ..., end_time: _Optional[str] = ..., location: _Optional[str] = ..., auditoriums: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class FindTeacherResponse(_message.Message):
+    __slots__ = ("date", "lessons")
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    LESSONS_FIELD_NUMBER: _ClassVar[int]
+    date: str
+    lessons: _containers.RepeatedCompositeFieldContainer[TeacherLesson]
+    def __init__(self, date: _Optional[str] = ..., lessons: _Optional[_Iterable[_Union[TeacherLesson, _Mapping]]] = ...) -> None: ...
+
+class FindFreeRoomsRequest(_message.Message):
+    __slots__ = ("campus_query", "date", "slot_number", "limit")
+    CAMPUS_QUERY_FIELD_NUMBER: _ClassVar[int]
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    SLOT_NUMBER_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    campus_query: str
+    date: str
+    slot_number: int
+    limit: int
+    def __init__(self, campus_query: _Optional[str] = ..., date: _Optional[str] = ..., slot_number: _Optional[int] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class FreeRoom(_message.Message):
+    __slots__ = ("room_name", "location", "slot_number", "start_time", "end_time")
+    ROOM_NAME_FIELD_NUMBER: _ClassVar[int]
+    LOCATION_FIELD_NUMBER: _ClassVar[int]
+    SLOT_NUMBER_FIELD_NUMBER: _ClassVar[int]
+    START_TIME_FIELD_NUMBER: _ClassVar[int]
+    END_TIME_FIELD_NUMBER: _ClassVar[int]
+    room_name: str
+    location: str
+    slot_number: int
+    start_time: str
+    end_time: str
+    def __init__(self, room_name: _Optional[str] = ..., location: _Optional[str] = ..., slot_number: _Optional[int] = ..., start_time: _Optional[str] = ..., end_time: _Optional[str] = ...) -> None: ...
+
+class FindFreeRoomsResponse(_message.Message):
+    __slots__ = ("date", "slot_number", "rooms")
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    SLOT_NUMBER_FIELD_NUMBER: _ClassVar[int]
+    ROOMS_FIELD_NUMBER: _ClassVar[int]
+    date: str
+    slot_number: int
+    rooms: _containers.RepeatedCompositeFieldContainer[FreeRoom]
+    def __init__(self, date: _Optional[str] = ..., slot_number: _Optional[int] = ..., rooms: _Optional[_Iterable[_Union[FreeRoom, _Mapping]]] = ...) -> None: ...

@@ -21,6 +21,8 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	ScheduleService_SearchGroups_FullMethodName     = "/orbit.schedule.v1.ScheduleService/SearchGroups"
 	ScheduleService_GetGroupSchedule_FullMethodName = "/orbit.schedule.v1.ScheduleService/GetGroupSchedule"
+	ScheduleService_FindTeacher_FullMethodName      = "/orbit.schedule.v1.ScheduleService/FindTeacher"
+	ScheduleService_FindFreeRooms_FullMethodName    = "/orbit.schedule.v1.ScheduleService/FindFreeRooms"
 )
 
 // ScheduleServiceClient is the client API for ScheduleService service.
@@ -29,6 +31,8 @@ const (
 type ScheduleServiceClient interface {
 	SearchGroups(ctx context.Context, in *SearchGroupsRequest, opts ...grpc.CallOption) (*SearchGroupsResponse, error)
 	GetGroupSchedule(ctx context.Context, in *GetGroupScheduleRequest, opts ...grpc.CallOption) (*GetGroupScheduleResponse, error)
+	FindTeacher(ctx context.Context, in *FindTeacherRequest, opts ...grpc.CallOption) (*FindTeacherResponse, error)
+	FindFreeRooms(ctx context.Context, in *FindFreeRoomsRequest, opts ...grpc.CallOption) (*FindFreeRoomsResponse, error)
 }
 
 type scheduleServiceClient struct {
@@ -59,12 +63,34 @@ func (c *scheduleServiceClient) GetGroupSchedule(ctx context.Context, in *GetGro
 	return out, nil
 }
 
+func (c *scheduleServiceClient) FindTeacher(ctx context.Context, in *FindTeacherRequest, opts ...grpc.CallOption) (*FindTeacherResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FindTeacherResponse)
+	err := c.cc.Invoke(ctx, ScheduleService_FindTeacher_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *scheduleServiceClient) FindFreeRooms(ctx context.Context, in *FindFreeRoomsRequest, opts ...grpc.CallOption) (*FindFreeRoomsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FindFreeRoomsResponse)
+	err := c.cc.Invoke(ctx, ScheduleService_FindFreeRooms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ScheduleServiceServer is the server API for ScheduleService service.
 // All implementations must embed UnimplementedScheduleServiceServer
 // for forward compatibility.
 type ScheduleServiceServer interface {
 	SearchGroups(context.Context, *SearchGroupsRequest) (*SearchGroupsResponse, error)
 	GetGroupSchedule(context.Context, *GetGroupScheduleRequest) (*GetGroupScheduleResponse, error)
+	FindTeacher(context.Context, *FindTeacherRequest) (*FindTeacherResponse, error)
+	FindFreeRooms(context.Context, *FindFreeRoomsRequest) (*FindFreeRoomsResponse, error)
 	mustEmbedUnimplementedScheduleServiceServer()
 }
 
@@ -80,6 +106,12 @@ func (UnimplementedScheduleServiceServer) SearchGroups(context.Context, *SearchG
 }
 func (UnimplementedScheduleServiceServer) GetGroupSchedule(context.Context, *GetGroupScheduleRequest) (*GetGroupScheduleResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGroupSchedule not implemented")
+}
+func (UnimplementedScheduleServiceServer) FindTeacher(context.Context, *FindTeacherRequest) (*FindTeacherResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FindTeacher not implemented")
+}
+func (UnimplementedScheduleServiceServer) FindFreeRooms(context.Context, *FindFreeRoomsRequest) (*FindFreeRoomsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FindFreeRooms not implemented")
 }
 func (UnimplementedScheduleServiceServer) mustEmbedUnimplementedScheduleServiceServer() {}
 func (UnimplementedScheduleServiceServer) testEmbeddedByValue()                         {}
@@ -138,6 +170,42 @@ func _ScheduleService_GetGroupSchedule_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ScheduleService_FindTeacher_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FindTeacherRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScheduleServiceServer).FindTeacher(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScheduleService_FindTeacher_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScheduleServiceServer).FindTeacher(ctx, req.(*FindTeacherRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ScheduleService_FindFreeRooms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FindFreeRoomsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScheduleServiceServer).FindFreeRooms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScheduleService_FindFreeRooms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScheduleServiceServer).FindFreeRooms(ctx, req.(*FindFreeRoomsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ScheduleService_ServiceDesc is the grpc.ServiceDesc for ScheduleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +220,14 @@ var ScheduleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGroupSchedule",
 			Handler:    _ScheduleService_GetGroupSchedule_Handler,
+		},
+		{
+			MethodName: "FindTeacher",
+			Handler:    _ScheduleService_FindTeacher_Handler,
+		},
+		{
+			MethodName: "FindFreeRooms",
+			Handler:    _ScheduleService_FindFreeRooms_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
