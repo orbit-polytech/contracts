@@ -1,0 +1,53 @@
+name: Generate Contracts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    name: Regenerate Protobuf Code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Setup Buf CLI
+        uses: bufbuild/buf-setup-action@v1
+        with:
+          version: "1.50.0"
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: true
+
+      - name: Format, lint, and generate
+        run: |
+          buf format -w
+          buf lint
+          rm -rf gen/go gen/python
+          buf generate
+          echo "# Marker file for PEP 561." > gen/python/orbit/py.typed
+          echo "# Marker file for PEP 561." > gen/python/orbit/ai/v1/py.typed
+          go mod tidy
+          go build ./gen/go/...
+
+      - name: Commit and push generated files
+        run: |
+          if [ -z "$(git status --porcelain go.mod go.sum gen/go gen/python)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add go.mod go.sum gen/go gen/python
+          git commit -m "chore(gen): regenerate contracts"
+          git push origin HEAD:${{ github.ref_name }}
