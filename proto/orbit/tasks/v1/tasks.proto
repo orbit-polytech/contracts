@@ -1,0 +1,111 @@
+syntax = "proto3";
+
+package orbit.tasks.v1;
+
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1";
+
+enum TaskStatus {
+  TASK_STATUS_UNSPECIFIED = 0;
+  TASK_STATUS_TODO = 1;
+  TASK_STATUS_IN_PROGRESS = 2;
+  TASK_STATUS_DONE = 3;
+}
+
+enum TaskPriority {
+  TASK_PRIORITY_UNSPECIFIED = 0;
+  TASK_PRIORITY_LOW = 1;
+  TASK_PRIORITY_MEDIUM = 2;
+  TASK_PRIORITY_HIGH = 3;
+}
+
+enum TaskScope {
+  TASK_SCOPE_UNSPECIFIED = 0;
+  TASK_SCOPE_PERSONAL = 1;
+  TASK_SCOPE_GROUP = 2;
+}
+
+message Task {
+  string id = 1;
+  string owner_id = 2;
+  string title = 3;
+  string description = 4;
+  TaskStatus status = 5;
+  TaskPriority priority = 6;
+  google.protobuf.Timestamp due_at = 7;
+  string subject_name = 8;
+  TaskScope scope = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+  google.protobuf.Timestamp completed_at = 12;
+}
+
+message CreateTaskRequest {
+  string owner_id = 1;
+  string title = 2;
+  string description = 3;
+  TaskPriority priority = 4;
+  google.protobuf.Timestamp due_at = 5;
+  string subject_name = 6;
+}
+
+message CreateTaskResponse {
+  Task task = 1;
+}
+
+message GetTaskRequest {
+  string id = 1;
+  string owner_id = 2;
+}
+
+message GetTaskResponse {
+  Task task = 1;
+}
+
+message ListTasksRequest {
+  string owner_id = 1;
+  optional TaskStatus status = 2;
+  string subject_name = 3;
+  google.protobuf.Timestamp due_from = 4;
+  google.protobuf.Timestamp due_to = 5;
+  int32 page_size = 6;
+  string page_token = 7;
+}
+
+message ListTasksResponse {
+  repeated Task tasks = 1;
+  string next_page_token = 2;
+}
+
+message UpdateTaskRequest {
+  string id = 1;
+  string owner_id = 2;
+  string title = 3;
+  string description = 4;
+  TaskStatus status = 5;
+  TaskPriority priority = 6;
+  google.protobuf.Timestamp due_at = 7;
+  string subject_name = 8;
+  google.protobuf.FieldMask update_mask = 9;
+}
+
+message UpdateTaskResponse {
+  Task task = 1;
+}
+
+message DeleteTaskRequest {
+  string id = 1;
+  string owner_id = 2;
+}
+
+message DeleteTaskResponse {}
+
+service TaskService {
+  rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+  rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc UpdateTask(UpdateTaskRequest) returns (UpdateTaskResponse);
+  rpc DeleteTask(DeleteTaskRequest) returns (DeleteTaskResponse);
+}
