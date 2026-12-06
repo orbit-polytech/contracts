@@ -137,17 +137,25 @@ class Teacher(_message.Message):
     def __init__(self, id: _Optional[int] = ..., name: _Optional[str] = ...) -> None: ...
 
 class FindTeacherRequest(_message.Message):
-    __slots__ = ("query", "date", "limit")
+    __slots__ = ("query", "date", "limit", "date_from", "date_to", "campus", "all_dates")
     QUERY_FIELD_NUMBER: _ClassVar[int]
     DATE_FIELD_NUMBER: _ClassVar[int]
     LIMIT_FIELD_NUMBER: _ClassVar[int]
+    DATE_FROM_FIELD_NUMBER: _ClassVar[int]
+    DATE_TO_FIELD_NUMBER: _ClassVar[int]
+    CAMPUS_FIELD_NUMBER: _ClassVar[int]
+    ALL_DATES_FIELD_NUMBER: _ClassVar[int]
     query: str
     date: str
     limit: int
-    def __init__(self, query: _Optional[str] = ..., date: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+    date_from: str
+    date_to: str
+    campus: str
+    all_dates: bool
+    def __init__(self, query: _Optional[str] = ..., date: _Optional[str] = ..., limit: _Optional[int] = ..., date_from: _Optional[str] = ..., date_to: _Optional[str] = ..., campus: _Optional[str] = ..., all_dates: bool = ...) -> None: ...
 
 class TeacherLesson(_message.Message):
-    __slots__ = ("teacher_name", "group_title", "subject", "type", "slot_number", "start_time", "end_time", "location", "auditoriums")
+    __slots__ = ("teacher_name", "group_title", "subject", "type", "slot_number", "start_time", "end_time", "location", "auditoriums", "day_of_week", "date_from", "date_to", "groups")
     TEACHER_NAME_FIELD_NUMBER: _ClassVar[int]
     GROUP_TITLE_FIELD_NUMBER: _ClassVar[int]
     SUBJECT_FIELD_NUMBER: _ClassVar[int]
@@ -157,6 +165,10 @@ class TeacherLesson(_message.Message):
     END_TIME_FIELD_NUMBER: _ClassVar[int]
     LOCATION_FIELD_NUMBER: _ClassVar[int]
     AUDITORIUMS_FIELD_NUMBER: _ClassVar[int]
+    DAY_OF_WEEK_FIELD_NUMBER: _ClassVar[int]
+    DATE_FROM_FIELD_NUMBER: _ClassVar[int]
+    DATE_TO_FIELD_NUMBER: _ClassVar[int]
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
     teacher_name: str
     group_title: str
     subject: str
@@ -166,15 +178,23 @@ class TeacherLesson(_message.Message):
     end_time: str
     location: str
     auditoriums: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, teacher_name: _Optional[str] = ..., group_title: _Optional[str] = ..., subject: _Optional[str] = ..., type: _Optional[str] = ..., slot_number: _Optional[int] = ..., start_time: _Optional[str] = ..., end_time: _Optional[str] = ..., location: _Optional[str] = ..., auditoriums: _Optional[_Iterable[str]] = ...) -> None: ...
+    day_of_week: int
+    date_from: str
+    date_to: str
+    groups: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, teacher_name: _Optional[str] = ..., group_title: _Optional[str] = ..., subject: _Optional[str] = ..., type: _Optional[str] = ..., slot_number: _Optional[int] = ..., start_time: _Optional[str] = ..., end_time: _Optional[str] = ..., location: _Optional[str] = ..., auditoriums: _Optional[_Iterable[str]] = ..., day_of_week: _Optional[int] = ..., date_from: _Optional[str] = ..., date_to: _Optional[str] = ..., groups: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class FindTeacherResponse(_message.Message):
-    __slots__ = ("date", "lessons")
+    __slots__ = ("date", "lessons", "date_from", "date_to")
     DATE_FIELD_NUMBER: _ClassVar[int]
     LESSONS_FIELD_NUMBER: _ClassVar[int]
+    DATE_FROM_FIELD_NUMBER: _ClassVar[int]
+    DATE_TO_FIELD_NUMBER: _ClassVar[int]
     date: str
     lessons: _containers.RepeatedCompositeFieldContainer[TeacherLesson]
-    def __init__(self, date: _Optional[str] = ..., lessons: _Optional[_Iterable[_Union[TeacherLesson, _Mapping]]] = ...) -> None: ...
+    date_from: str
+    date_to: str
+    def __init__(self, date: _Optional[str] = ..., lessons: _Optional[_Iterable[_Union[TeacherLesson, _Mapping]]] = ..., date_from: _Optional[str] = ..., date_to: _Optional[str] = ...) -> None: ...
 
 class FindFreeRoomsRequest(_message.Message):
     __slots__ = ("campus_query", "date", "slot_number", "limit")
