@@ -26,7 +26,7 @@ from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mas
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1aorbit/tasks/v1/tasks.proto\x12\x0eorbit.tasks.v1\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa2\x03\n\x04Task\x12\n\n\x02id\x18\x01 \x01(\t\x12\x10\n\x08owner_id\x18\x02 \x01(\t\x12\r\n\x05title\x18\x03 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x04 \x01(\t\x12*\n\x06status\x18\x05 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatus\x12.\n\x08priority\x18\x06 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriority\x12*\n\x06\x64ue_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x14\n\x0csubject_name\x18\x08 \x01(\t\x12(\n\x05scope\x18\t \x01(\x0e\x32\x19.orbit.tasks.v1.TaskScope\x12.\n\ncreated_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12.\n\nupdated_at\x18\x0b \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x30\n\x0c\x63ompleted_at\x18\x0c \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"\xbb\x01\n\x11\x43reateTaskRequest\x12\x10\n\x08owner_id\x18\x01 \x01(\t\x12\r\n\x05title\x18\x02 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12.\n\x08priority\x18\x04 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriority\x12*\n\x06\x64ue_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x14\n\x0csubject_name\x18\x06 \x01(\t\"8\n\x12\x43reateTaskResponse\x12\"\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.Task\".\n\x0eGetTaskRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12\x10\n\x08owner_id\x18\x02 \x01(\t\"5\n\x0fGetTaskResponse\x12\"\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.Task\"\xf7\x01\n\x10ListTasksRequest\x12\x10\n\x08owner_id\x18\x01 \x01(\t\x12/\n\x06status\x18\x02 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatusH\x00\x88\x01\x01\x12\x14\n\x0csubject_name\x18\x03 \x01(\t\x12,\n\x08\x64ue_from\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12*\n\x06\x64ue_to\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x11\n\tpage_size\x18\x06 \x01(\x05\x12\x12\n\npage_token\x18\x07 \x01(\tB\t\n\x07_status\"Q\n\x11ListTasksResponse\x12#\n\x05tasks\x18\x01 \x03(\x0b\x32\x14.orbit.tasks.v1.Task\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"\xa4\x02\n\x11UpdateTaskRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12\x10\n\x08owner_id\x18\x02 \x01(\t\x12\r\n\x05title\x18\x03 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x04 \x01(\t\x12*\n\x06status\x18\x05 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatus\x12.\n\x08priority\x18\x06 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriority\x12*\n\x06\x64ue_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x14\n\x0csubject_name\x18\x08 \x01(\t\x12/\n\x0bupdate_mask\x18\t \x01(\x0b\x32\x1a.google.protobuf.FieldMask\"8\n\x12UpdateTaskResponse\x12\"\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.Task\"1\n\x11\x44\x65leteTaskRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12\x10\n\x08owner_id\x18\x02 \x01(\t\"\x14\n\x12\x44\x65leteTaskResponse*r\n\nTaskStatus\x12\x1b\n\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x14\n\x10TASK_STATUS_TODO\x10\x01\x12\x1b\n\x17TASK_STATUS_IN_PROGRESS\x10\x02\x12\x14\n\x10TASK_STATUS_DONE\x10\x03*v\n\x0cTaskPriority\x12\x1d\n\x19TASK_PRIORITY_UNSPECIFIED\x10\x00\x12\x15\n\x11TASK_PRIORITY_LOW\x10\x01\x12\x18\n\x14TASK_PRIORITY_MEDIUM\x10\x02\x12\x16\n\x12TASK_PRIORITY_HIGH\x10\x03*V\n\tTaskScope\x12\x1a\n\x16TASK_SCOPE_UNSPECIFIED\x10\x00\x12\x17\n\x13TASK_SCOPE_PERSONAL\x10\x01\x12\x14\n\x10TASK_SCOPE_GROUP\x10\x02\x32\xaa\x03\n\x0bTaskService\x12S\n\nCreateTask\x12!.orbit.tasks.v1.CreateTaskRequest\x1a\".orbit.tasks.v1.CreateTaskResponse\x12J\n\x07GetTask\x12\x1e.orbit.tasks.v1.GetTaskRequest\x1a\x1f.orbit.tasks.v1.GetTaskResponse\x12P\n\tListTasks\x12 .orbit.tasks.v1.ListTasksRequest\x1a!.orbit.tasks.v1.ListTasksResponse\x12S\n\nUpdateTask\x12!.orbit.tasks.v1.UpdateTaskRequest\x1a\".orbit.tasks.v1.UpdateTaskResponse\x12S\n\nDeleteTask\x12!.orbit.tasks.v1.DeleteTaskRequest\x1a\".orbit.tasks.v1.DeleteTaskResponseBCZAgithub.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1aorbit/tasks/v1/tasks.proto\x12\x0eorbit.tasks.v1\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x93\x04\n\x04Task\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08owner_id\x18\x02 \x01(\tR\x07ownerId\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title\x12 \n\x0b\x64\x65scription\x18\x04 \x01(\tR\x0b\x64\x65scription\x12\x32\n\x06status\x18\x05 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatusR\x06status\x12\x38\n\x08priority\x18\x06 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriorityR\x08priority\x12\x31\n\x06\x64ue_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueAt\x12!\n\x0csubject_name\x18\x08 \x01(\tR\x0bsubjectName\x12/\n\x05scope\x18\t \x01(\x0e\x32\x19.orbit.tasks.v1.TaskScopeR\x05scope\x12\x39\n\ncreated_at\x18\n \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x0b \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12=\n\x0c\x63ompleted_at\x18\x0c \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0b\x63ompletedAt\"\xf6\x01\n\x11\x43reateTaskRequest\x12\x19\n\x08owner_id\x18\x01 \x01(\tR\x07ownerId\x12\x14\n\x05title\x18\x02 \x01(\tR\x05title\x12 \n\x0b\x64\x65scription\x18\x03 \x01(\tR\x0b\x64\x65scription\x12\x38\n\x08priority\x18\x04 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriorityR\x08priority\x12\x31\n\x06\x64ue_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueAt\x12!\n\x0csubject_name\x18\x06 \x01(\tR\x0bsubjectName\">\n\x12\x43reateTaskResponse\x12(\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.TaskR\x04task\";\n\x0eGetTaskRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08owner_id\x18\x02 \x01(\tR\x07ownerId\";\n\x0fGetTaskResponse\x12(\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.TaskR\x04task\"\xba\x02\n\x10ListTasksRequest\x12\x19\n\x08owner_id\x18\x01 \x01(\tR\x07ownerId\x12\x37\n\x06status\x18\x02 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatusH\x00R\x06status\x88\x01\x01\x12!\n\x0csubject_name\x18\x03 \x01(\tR\x0bsubjectName\x12\x35\n\x08\x64ue_from\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x07\x64ueFrom\x12\x31\n\x06\x64ue_to\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueTo\x12\x1b\n\tpage_size\x18\x06 \x01(\x05R\x08pageSize\x12\x1d\n\npage_token\x18\x07 \x01(\tR\tpageTokenB\t\n\x07_status\"g\n\x11ListTasksResponse\x12*\n\x05tasks\x18\x01 \x03(\x0b\x32\x14.orbit.tasks.v1.TaskR\x05tasks\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xf7\x02\n\x11UpdateTaskRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08owner_id\x18\x02 \x01(\tR\x07ownerId\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title\x12 \n\x0b\x64\x65scription\x18\x04 \x01(\tR\x0b\x64\x65scription\x12\x32\n\x06status\x18\x05 \x01(\x0e\x32\x1a.orbit.tasks.v1.TaskStatusR\x06status\x12\x38\n\x08priority\x18\x06 \x01(\x0e\x32\x1c.orbit.tasks.v1.TaskPriorityR\x08priority\x12\x31\n\x06\x64ue_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueAt\x12!\n\x0csubject_name\x18\x08 \x01(\tR\x0bsubjectName\x12;\n\x0bupdate_mask\x18\t \x01(\x0b\x32\x1a.google.protobuf.FieldMaskR\nupdateMask\">\n\x12UpdateTaskResponse\x12(\n\x04task\x18\x01 \x01(\x0b\x32\x14.orbit.tasks.v1.TaskR\x04task\">\n\x11\x44\x65leteTaskRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08owner_id\x18\x02 \x01(\tR\x07ownerId\"\x14\n\x12\x44\x65leteTaskResponse*r\n\nTaskStatus\x12\x1b\n\x17TASK_STATUS_UNSPECIFIED\x10\x00\x12\x14\n\x10TASK_STATUS_TODO\x10\x01\x12\x1b\n\x17TASK_STATUS_IN_PROGRESS\x10\x02\x12\x14\n\x10TASK_STATUS_DONE\x10\x03*v\n\x0cTaskPriority\x12\x1d\n\x19TASK_PRIORITY_UNSPECIFIED\x10\x00\x12\x15\n\x11TASK_PRIORITY_LOW\x10\x01\x12\x18\n\x14TASK_PRIORITY_MEDIUM\x10\x02\x12\x16\n\x12TASK_PRIORITY_HIGH\x10\x03*V\n\tTaskScope\x12\x1a\n\x16TASK_SCOPE_UNSPECIFIED\x10\x00\x12\x17\n\x13TASK_SCOPE_PERSONAL\x10\x01\x12\x14\n\x10TASK_SCOPE_GROUP\x10\x02\x32\xaa\x03\n\x0bTaskService\x12S\n\nCreateTask\x12!.orbit.tasks.v1.CreateTaskRequest\x1a\".orbit.tasks.v1.CreateTaskResponse\x12J\n\x07GetTask\x12\x1e.orbit.tasks.v1.GetTaskRequest\x1a\x1f.orbit.tasks.v1.GetTaskResponse\x12P\n\tListTasks\x12 .orbit.tasks.v1.ListTasksRequest\x1a!.orbit.tasks.v1.ListTasksResponse\x12S\n\nUpdateTask\x12!.orbit.tasks.v1.UpdateTaskRequest\x1a\".orbit.tasks.v1.UpdateTaskResponse\x12S\n\nDeleteTask\x12!.orbit.tasks.v1.DeleteTaskRequest\x1a\".orbit.tasks.v1.DeleteTaskResponseBCZAgithub.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,34 +34,34 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'orbit.tasks.v1.tasks_pb2', 
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'ZAgithub.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1'
-  _globals['_TASKSTATUS']._serialized_start=1644
-  _globals['_TASKSTATUS']._serialized_end=1758
-  _globals['_TASKPRIORITY']._serialized_start=1760
-  _globals['_TASKPRIORITY']._serialized_end=1878
-  _globals['_TASKSCOPE']._serialized_start=1880
-  _globals['_TASKSCOPE']._serialized_end=1966
+  _globals['_TASKSTATUS']._serialized_start=2032
+  _globals['_TASKSTATUS']._serialized_end=2146
+  _globals['_TASKPRIORITY']._serialized_start=2148
+  _globals['_TASKPRIORITY']._serialized_end=2266
+  _globals['_TASKSCOPE']._serialized_start=2268
+  _globals['_TASKSCOPE']._serialized_end=2354
   _globals['_TASK']._serialized_start=114
-  _globals['_TASK']._serialized_end=532
-  _globals['_CREATETASKREQUEST']._serialized_start=535
-  _globals['_CREATETASKREQUEST']._serialized_end=722
-  _globals['_CREATETASKRESPONSE']._serialized_start=724
-  _globals['_CREATETASKRESPONSE']._serialized_end=780
-  _globals['_GETTASKREQUEST']._serialized_start=782
-  _globals['_GETTASKREQUEST']._serialized_end=828
-  _globals['_GETTASKRESPONSE']._serialized_start=830
-  _globals['_GETTASKRESPONSE']._serialized_end=883
-  _globals['_LISTTASKSREQUEST']._serialized_start=886
-  _globals['_LISTTASKSREQUEST']._serialized_end=1133
-  _globals['_LISTTASKSRESPONSE']._serialized_start=1135
-  _globals['_LISTTASKSRESPONSE']._serialized_end=1216
-  _globals['_UPDATETASKREQUEST']._serialized_start=1219
-  _globals['_UPDATETASKREQUEST']._serialized_end=1511
-  _globals['_UPDATETASKRESPONSE']._serialized_start=1513
-  _globals['_UPDATETASKRESPONSE']._serialized_end=1569
-  _globals['_DELETETASKREQUEST']._serialized_start=1571
-  _globals['_DELETETASKREQUEST']._serialized_end=1620
-  _globals['_DELETETASKRESPONSE']._serialized_start=1622
-  _globals['_DELETETASKRESPONSE']._serialized_end=1642
-  _globals['_TASKSERVICE']._serialized_start=1969
-  _globals['_TASKSERVICE']._serialized_end=2395
+  _globals['_TASK']._serialized_end=645
+  _globals['_CREATETASKREQUEST']._serialized_start=648
+  _globals['_CREATETASKREQUEST']._serialized_end=894
+  _globals['_CREATETASKRESPONSE']._serialized_start=896
+  _globals['_CREATETASKRESPONSE']._serialized_end=958
+  _globals['_GETTASKREQUEST']._serialized_start=960
+  _globals['_GETTASKREQUEST']._serialized_end=1019
+  _globals['_GETTASKRESPONSE']._serialized_start=1021
+  _globals['_GETTASKRESPONSE']._serialized_end=1080
+  _globals['_LISTTASKSREQUEST']._serialized_start=1083
+  _globals['_LISTTASKSREQUEST']._serialized_end=1397
+  _globals['_LISTTASKSRESPONSE']._serialized_start=1399
+  _globals['_LISTTASKSRESPONSE']._serialized_end=1502
+  _globals['_UPDATETASKREQUEST']._serialized_start=1505
+  _globals['_UPDATETASKREQUEST']._serialized_end=1880
+  _globals['_UPDATETASKRESPONSE']._serialized_start=1882
+  _globals['_UPDATETASKRESPONSE']._serialized_end=1944
+  _globals['_DELETETASKREQUEST']._serialized_start=1946
+  _globals['_DELETETASKREQUEST']._serialized_end=2008
+  _globals['_DELETETASKRESPONSE']._serialized_start=2010
+  _globals['_DELETETASKRESPONSE']._serialized_end=2030
+  _globals['_TASKSERVICE']._serialized_start=2357
+  _globals['_TASKSERVICE']._serialized_end=2783
 # @@protoc_insertion_point(module_scope)
