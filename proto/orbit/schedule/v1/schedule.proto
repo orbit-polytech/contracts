@@ -93,6 +93,10 @@ message FindTeacherRequest {
   string query = 1;
   string date = 2;
   int32 limit = 3;
+  string date_from = 4;
+  string date_to = 5;
+  string campus = 6;
+  bool all_dates = 7;
 }
 
 message TeacherLesson {
@@ -105,11 +109,17 @@ message TeacherLesson {
   string end_time = 7;
   string location = 8;
   repeated string auditoriums = 9;
+  int32 day_of_week = 10;
+  string date_from = 11;
+  string date_to = 12;
+  repeated string groups = 13;
 }
 
 message FindTeacherResponse {
   string date = 1;
   repeated TeacherLesson lessons = 2;
+  string date_from = 3;
+  string date_to = 4;
 }
 
 message FindFreeRoomsRequest {
