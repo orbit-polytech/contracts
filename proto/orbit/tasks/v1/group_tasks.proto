@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package orbit.tasks.v1;
+
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "orbit/tasks/v1/tasks.proto";
+
+option go_package = "github.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1";
+
+// Групповая задача общей доски. Название, описание, дедлайн и приоритет общие
+// для всех участников, а статус выполнения у каждого участника свой.
+message GroupTask {
+  string id = 1;
+  string board_id = 2;
+  string created_by = 3;
+  string title = 4;
+  string description = 5;
+  TaskPriority priority = 6;
+  google.protobuf.Timestamp due_at = 7;
+  string subject_name = 8;
+  // Статус выполнения для пользователя, от имени которого выполнен запрос.
+  TaskStatus my_status = 9;
+  google.protobuf.Timestamp my_completed_at = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+}
+
+message CreateGroupTaskRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string title = 3;
+  string description = 4;
+  TaskPriority priority = 5;
+  google.protobuf.Timestamp due_at = 6;
+  string subject_name = 7;
+}
+
+message CreateGroupTaskResponse {
+  GroupTask task = 1;
+}
+
+message GetGroupTaskRequest {
+  string user_id = 1;
+  string id = 2;
+}
+
+message GetGroupTaskResponse {
+  GroupTask task = 1;
+}
+
+message ListGroupTasksRequest {
+  string user_id = 1;
+  string board_id = 2;
+  // Фильтр по собственному статусу пользователя.
+  optional TaskStatus my_status = 3;
+  string subject_name = 4;
+  google.protobuf.Timestamp due_from = 5;
+  google.protobuf.Timestamp due_to = 6;
+  int32 page_size = 7;
+  string page_token = 8;
+}
+
+message ListGroupTasksResponse {
+  repeated GroupTask tasks = 1;
+  string next_page_token = 2;
+}
+
+message UpdateGroupTaskRequest {
+  string user_id = 1;
+  string id = 2;
+  string title = 3;
+  string description = 4;
+  TaskPriority priority = 5;
+  google.protobuf.Timestamp due_at = 6;
+  string subject_name = 7;
+  google.protobuf.FieldMask update_mask = 8;
+}
+
+message UpdateGroupTaskResponse {
+  GroupTask task = 1;
+}
+
+message DeleteGroupTaskRequest {
+  string user_id = 1;
+  string id = 2;
+}
+
+message DeleteGroupTaskResponse {}
+
+message SetMyGroupTaskStatusRequest {
+  string user_id = 1;
+  string id = 2;
+  TaskStatus status = 3;
+}
+
+message SetMyGroupTaskStatusResponse {
+  GroupTask task = 1;
+}
+
+service GroupTaskService {
+  rpc CreateGroupTask(CreateGroupTaskRequest) returns (CreateGroupTaskResponse);
+  rpc GetGroupTask(GetGroupTaskRequest) returns (GetGroupTaskResponse);
+  rpc ListGroupTasks(ListGroupTasksRequest) returns (ListGroupTasksResponse);
+  rpc UpdateGroupTask(UpdateGroupTaskRequest) returns (UpdateGroupTaskResponse);
+  rpc DeleteGroupTask(DeleteGroupTaskRequest) returns (DeleteGroupTaskResponse);
+  rpc SetMyGroupTaskStatus(SetMyGroupTaskStatusRequest) returns (SetMyGroupTaskStatusResponse);
+}

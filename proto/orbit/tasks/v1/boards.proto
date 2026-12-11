@@ -1,0 +1,202 @@
+syntax = "proto3";
+
+package orbit.tasks.v1;
+
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1;tasksv1";
+
+// Роль участника внутри конкретной доски.
+enum BoardRole {
+  BOARD_ROLE_UNSPECIFIED = 0;
+  BOARD_ROLE_OWNER = 1;
+  BOARD_ROLE_ADMIN = 2;
+  BOARD_ROLE_MEMBER = 3;
+}
+
+message Board {
+  string id = 1;
+  string name = 2;
+  // Только для отображения, доступ к доске не предоставляет.
+  string academic_group = 3;
+  string created_by = 4;
+  // Роль пользователя, от имени которого выполнен запрос.
+  BoardRole my_role = 5;
+  int32 member_count = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message BoardMember {
+  string user_id = 1;
+  BoardRole role = 2;
+  google.protobuf.Timestamp joined_at = 3;
+}
+
+// Метаданные приглашения. Сам код приглашения не хранится и не возвращается,
+// кроме ответа на CreateInvite.
+message BoardInvite {
+  string id = 1;
+  string board_id = 2;
+  string created_by = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  int32 max_uses = 5;
+  int32 uses_count = 6;
+  google.protobuf.Timestamp revoked_at = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message CreateBoardRequest {
+  string user_id = 1;
+  string name = 2;
+  string academic_group = 3;
+}
+
+message CreateBoardResponse {
+  Board board = 1;
+}
+
+message GetBoardRequest {
+  string user_id = 1;
+  string board_id = 2;
+}
+
+message GetBoardResponse {
+  Board board = 1;
+}
+
+message ListBoardsRequest {
+  string user_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListBoardsResponse {
+  repeated Board boards = 1;
+  string next_page_token = 2;
+}
+
+message UpdateBoardRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string name = 3;
+  string academic_group = 4;
+  google.protobuf.FieldMask update_mask = 5;
+}
+
+message UpdateBoardResponse {
+  Board board = 1;
+}
+
+message DeleteBoardRequest {
+  string user_id = 1;
+  string board_id = 2;
+}
+
+message DeleteBoardResponse {}
+
+message ListBoardMembersRequest {
+  string user_id = 1;
+  string board_id = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListBoardMembersResponse {
+  repeated BoardMember members = 1;
+  string next_page_token = 2;
+}
+
+message UpdateMemberRoleRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string member_user_id = 3;
+  // Допустимы только BOARD_ROLE_ADMIN и BOARD_ROLE_MEMBER.
+  BoardRole role = 4;
+}
+
+message UpdateMemberRoleResponse {
+  BoardMember member = 1;
+}
+
+message RemoveMemberRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string member_user_id = 3;
+}
+
+message RemoveMemberResponse {}
+
+message LeaveBoardRequest {
+  string user_id = 1;
+  string board_id = 2;
+}
+
+message LeaveBoardResponse {}
+
+message TransferOwnershipRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string new_owner_user_id = 3;
+}
+
+message TransferOwnershipResponse {
+  Board board = 1;
+}
+
+message CreateInviteRequest {
+  string user_id = 1;
+  string board_id = 2;
+  // 0 означает значение по умолчанию (50).
+  int32 max_uses = 3;
+}
+
+message CreateInviteResponse {
+  BoardInvite invite = 1;
+  // Секретный код приглашения. Возвращается только один раз.
+  string code = 2;
+}
+
+message ListInvitesRequest {
+  string user_id = 1;
+  string board_id = 2;
+}
+
+message ListInvitesResponse {
+  repeated BoardInvite invites = 1;
+}
+
+message RevokeInviteRequest {
+  string user_id = 1;
+  string board_id = 2;
+  string invite_id = 3;
+}
+
+message RevokeInviteResponse {}
+
+message JoinBoardRequest {
+  string user_id = 1;
+  string code = 2;
+}
+
+message JoinBoardResponse {
+  Board board = 1;
+}
+
+service BoardService {
+  rpc CreateBoard(CreateBoardRequest) returns (CreateBoardResponse);
+  rpc GetBoard(GetBoardRequest) returns (GetBoardResponse);
+  rpc ListBoards(ListBoardsRequest) returns (ListBoardsResponse);
+  rpc UpdateBoard(UpdateBoardRequest) returns (UpdateBoardResponse);
+  rpc DeleteBoard(DeleteBoardRequest) returns (DeleteBoardResponse);
+  rpc ListBoardMembers(ListBoardMembersRequest) returns (ListBoardMembersResponse);
+  rpc UpdateMemberRole(UpdateMemberRoleRequest) returns (UpdateMemberRoleResponse);
+  rpc RemoveMember(RemoveMemberRequest) returns (RemoveMemberResponse);
+  rpc LeaveBoard(LeaveBoardRequest) returns (LeaveBoardResponse);
+  rpc TransferOwnership(TransferOwnershipRequest) returns (TransferOwnershipResponse);
+  rpc CreateInvite(CreateInviteRequest) returns (CreateInviteResponse);
+  rpc ListInvites(ListInvitesRequest) returns (ListInvitesResponse);
+  rpc RevokeInvite(RevokeInviteRequest) returns (RevokeInviteResponse);
+  rpc JoinBoard(JoinBoardRequest) returns (JoinBoardResponse);
+}
