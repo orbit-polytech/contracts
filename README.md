@@ -9,6 +9,9 @@
   - `proto/orbit/schedule/v1/schedule.proto` — сервис расписания занятий (`ScheduleService`).
   - `proto/orbit/ai/v1/ai.proto` — сервис искусственного интеллекта и стриминга ответов (`AIService`).
   - `proto/orbit/users/v1/users.proto` — сервис профилей пользователей (`UserService`).
+  - `proto/orbit/tasks/v1/tasks.proto` — личные задачи студента (`TaskService`).
+  - `proto/orbit/tasks/v1/boards.proto` — общие доски, участники и приглашения (`BoardService`).
+  - `proto/orbit/tasks/v1/group_tasks.proto` — групповые задачи и индивидуальное выполнение (`GroupTaskService`).
 - `gen/go/` — сгенерированный Go-код (Protobuf-структуры и gRPC клиенты/серверы).
 - `gen/python/` — сгенерированный Python-код (Protobuf-сообщения и gRPC stubs).
 - `docs/` — подробные инженерные спецификации и правила взаимодействия сервисов:
@@ -16,6 +19,7 @@
   - [`docs/schedule-v1.md`](docs/schedule-v1.md) — спецификация `ScheduleService` (кэширование, Stale-While-Revalidate, инварианты дат).
   - [`docs/ai-v1.md`](docs/ai-v1.md) — спецификация `AIService` (жизненный цикл стриминга, стадии, идемпотентность, отмена генерации).
   - [`docs/users-v1.md`](docs/users-v1.md) — спецификация `UserService` (профиль пользователя, роли, пакетное получение профилей).
+  - [`docs/tasks-v1.md`](docs/tasks-v1.md) — спецификация `TaskService`, `BoardService` и `GroupTaskService` (личные и групповые задачи, роли на доске, приглашения, коды ошибок).
 - `buf.yaml` — конфигурация Buf CLI (`version: v2`, стандарты линтинга `STANDARD`, контроль breaking changes).
 - `buf.gen.yaml` — конфигурация кодогенерации Go и Python через закреплённые удалённые плагины Buf.
 - `Taskfile.yml` — кроссплатформенные команды автоматизации проверок и генерации.
@@ -57,6 +61,7 @@
 - 👉 [Спецификация ScheduleService v1](docs/schedule-v1.md)
 - 👉 [Спецификация AIService v1](docs/ai-v1.md)
 - 👉 [Спецификация UserService v1](docs/users-v1.md)
+- 👉 [Спецификация TaskService, BoardService и GroupTaskService v1](docs/tasks-v1.md)
 
 ---
 
@@ -159,7 +164,7 @@ print('Пакет orbit-contracts успешно собран и провере�
 
 ## Подключение контрактов в микросервисы
 
-### В Go-сервисы (`auth-service`, `schedule-service`, `gateway-service`)
+### В Go-сервисы (`auth-service`, `schedule-service`, `gateway-service`, `tasks-service`)
 
 Установка модуля:
 ```bash
@@ -173,6 +178,7 @@ import (
     schedulev1 "github.com/orbit-polytech/contracts/gen/go/orbit/schedule/v1"
     aiv1 "github.com/orbit-polytech/contracts/gen/go/orbit/ai/v1"
     usersv1 "github.com/orbit-polytech/contracts/gen/go/orbit/users/v1"
+    tasksv1 "github.com/orbit-polytech/contracts/gen/go/orbit/tasks/v1"
 )
 ```
 
