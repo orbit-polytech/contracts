@@ -1,11 +1,20 @@
+import datetime
+
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
-from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Mapping, Optional as _Optional, Union as _Union
+from collections.abc import Iterable as _Iterable, Mapping as _Mapping
+from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
+
+class AttachmentKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ATTACHMENT_KIND_UNSPECIFIED: _ClassVar[AttachmentKind]
+    ATTACHMENT_KIND_IMAGE: _ClassVar[AttachmentKind]
+    ATTACHMENT_KIND_DOCUMENT: _ClassVar[AttachmentKind]
 
 class ChunkStage(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -23,6 +32,9 @@ class FeedbackRating(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     FEEDBACK_RATING_UNSPECIFIED: _ClassVar[FeedbackRating]
     FEEDBACK_RATING_UP: _ClassVar[FeedbackRating]
     FEEDBACK_RATING_DOWN: _ClassVar[FeedbackRating]
+ATTACHMENT_KIND_UNSPECIFIED: AttachmentKind
+ATTACHMENT_KIND_IMAGE: AttachmentKind
+ATTACHMENT_KIND_DOCUMENT: AttachmentKind
 CHUNK_STAGE_UNSPECIFIED: ChunkStage
 CHUNK_STAGE_START: ChunkStage
 CHUNK_STAGE_DELTA: ChunkStage
@@ -34,6 +46,38 @@ CHUNK_STAGE_RETRIEVAL: ChunkStage
 FEEDBACK_RATING_UNSPECIFIED: FeedbackRating
 FEEDBACK_RATING_UP: FeedbackRating
 FEEDBACK_RATING_DOWN: FeedbackRating
+
+class ChatAttachment(_message.Message):
+    __slots__ = ("id", "kind", "filename", "mime_type", "size_bytes", "data", "extracted_text")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    FILENAME_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    SIZE_BYTES_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    EXTRACTED_TEXT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    kind: AttachmentKind
+    filename: str
+    mime_type: str
+    size_bytes: int
+    data: bytes
+    extracted_text: str
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[AttachmentKind, str]] = ..., filename: _Optional[str] = ..., mime_type: _Optional[str] = ..., size_bytes: _Optional[int] = ..., data: _Optional[bytes] = ..., extracted_text: _Optional[str] = ...) -> None: ...
+
+class ChatAttachmentMeta(_message.Message):
+    __slots__ = ("id", "kind", "filename", "mime_type", "size_bytes")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    FILENAME_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    SIZE_BYTES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    kind: AttachmentKind
+    filename: str
+    mime_type: str
+    size_bytes: int
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[AttachmentKind, str]] = ..., filename: _Optional[str] = ..., mime_type: _Optional[str] = ..., size_bytes: _Optional[int] = ...) -> None: ...
 
 class StudentContext(_message.Message):
     __slots__ = ("group_title", "faculty", "course")
@@ -60,20 +104,22 @@ class SourceCitation(_message.Message):
     def __init__(self, document_title: _Optional[str] = ..., section: _Optional[str] = ..., url: _Optional[str] = ..., relevance_score: _Optional[float] = ..., excerpt: _Optional[str] = ...) -> None: ...
 
 class ChatStreamRequest(_message.Message):
-    __slots__ = ("conversation_id", "message_id", "query", "context", "model", "user_id")
+    __slots__ = ("conversation_id", "message_id", "query", "context", "model", "user_id", "attachments")
     CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
     MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
     QUERY_FIELD_NUMBER: _ClassVar[int]
     CONTEXT_FIELD_NUMBER: _ClassVar[int]
     MODEL_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
     conversation_id: str
     message_id: str
     query: str
     context: StudentContext
     model: str
     user_id: str
-    def __init__(self, conversation_id: _Optional[str] = ..., message_id: _Optional[str] = ..., query: _Optional[str] = ..., context: _Optional[_Union[StudentContext, _Mapping]] = ..., model: _Optional[str] = ..., user_id: _Optional[str] = ...) -> None: ...
+    attachments: _containers.RepeatedCompositeFieldContainer[ChatAttachment]
+    def __init__(self, conversation_id: _Optional[str] = ..., message_id: _Optional[str] = ..., query: _Optional[str] = ..., context: _Optional[_Union[StudentContext, _Mapping]] = ..., model: _Optional[str] = ..., user_id: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachment, _Mapping]]] = ...) -> None: ...
 
 class ChatStreamResponse(_message.Message):
     __slots__ = ("stage", "delta_text", "citations", "error_message", "error_code", "conversation_id", "message_id", "duration_ms", "retry_after_sec")
@@ -109,7 +155,7 @@ class CancelGenerationResponse(_message.Message):
     __slots__ = ("cancelled",)
     CANCELLED_FIELD_NUMBER: _ClassVar[int]
     cancelled: bool
-    def __init__(self, cancelled: bool = ...) -> None: ...
+    def __init__(self, cancelled: _Optional[bool] = ...) -> None: ...
 
 class ConversationSummary(_message.Message):
     __slots__ = ("id", "title", "created_at", "updated_at", "messages_count", "last_message_snippet")
@@ -125,10 +171,10 @@ class ConversationSummary(_message.Message):
     updated_at: _timestamp_pb2.Timestamp
     messages_count: int
     last_message_snippet: str
-    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., messages_count: _Optional[int] = ..., last_message_snippet: _Optional[str] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., messages_count: _Optional[int] = ..., last_message_snippet: _Optional[str] = ...) -> None: ...
 
 class ChatMessage(_message.Message):
-    __slots__ = ("id", "role", "content", "citations", "created_at", "duration_ms", "feedback_rating", "feedback_reason")
+    __slots__ = ("id", "role", "content", "citations", "created_at", "duration_ms", "feedback_rating", "feedback_reason", "attachments")
     ID_FIELD_NUMBER: _ClassVar[int]
     ROLE_FIELD_NUMBER: _ClassVar[int]
     CONTENT_FIELD_NUMBER: _ClassVar[int]
@@ -137,6 +183,7 @@ class ChatMessage(_message.Message):
     DURATION_MS_FIELD_NUMBER: _ClassVar[int]
     FEEDBACK_RATING_FIELD_NUMBER: _ClassVar[int]
     FEEDBACK_REASON_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
     id: str
     role: str
     content: str
@@ -145,7 +192,8 @@ class ChatMessage(_message.Message):
     duration_ms: int
     feedback_rating: FeedbackRating
     feedback_reason: str
-    def __init__(self, id: _Optional[str] = ..., role: _Optional[str] = ..., content: _Optional[str] = ..., citations: _Optional[_Iterable[_Union[SourceCitation, _Mapping]]] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_ms: _Optional[int] = ..., feedback_rating: _Optional[_Union[FeedbackRating, str]] = ..., feedback_reason: _Optional[str] = ...) -> None: ...
+    attachments: _containers.RepeatedCompositeFieldContainer[ChatAttachmentMeta]
+    def __init__(self, id: _Optional[str] = ..., role: _Optional[str] = ..., content: _Optional[str] = ..., citations: _Optional[_Iterable[_Union[SourceCitation, _Mapping]]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., duration_ms: _Optional[int] = ..., feedback_rating: _Optional[_Union[FeedbackRating, str]] = ..., feedback_reason: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachmentMeta, _Mapping]]] = ...) -> None: ...
 
 class GetConversationsRequest(_message.Message):
     __slots__ = ("user_id", "limit", "offset")
@@ -195,23 +243,25 @@ class DeleteConversationResponse(_message.Message):
     __slots__ = ("success",)
     SUCCESS_FIELD_NUMBER: _ClassVar[int]
     success: bool
-    def __init__(self, success: bool = ...) -> None: ...
+    def __init__(self, success: _Optional[bool] = ...) -> None: ...
 
 class SubmitFeedbackRequest(_message.Message):
-    __slots__ = ("user_id", "conversation_id", "message_id", "rating", "reason", "comment")
+    __slots__ = ("user_id", "conversation_id", "message_id", "rating", "reason", "comment", "attachments")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
     MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
     RATING_FIELD_NUMBER: _ClassVar[int]
     REASON_FIELD_NUMBER: _ClassVar[int]
     COMMENT_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
     user_id: str
     conversation_id: str
     message_id: str
     rating: FeedbackRating
     reason: str
     comment: str
-    def __init__(self, user_id: _Optional[str] = ..., conversation_id: _Optional[str] = ..., message_id: _Optional[str] = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ..., comment: _Optional[str] = ...) -> None: ...
+    attachments: _containers.RepeatedCompositeFieldContainer[ChatAttachment]
+    def __init__(self, user_id: _Optional[str] = ..., conversation_id: _Optional[str] = ..., message_id: _Optional[str] = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ..., comment: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachment, _Mapping]]] = ...) -> None: ...
 
 class SubmitFeedbackResponse(_message.Message):
     __slots__ = ("saved", "rating", "reason")
@@ -221,4 +271,30 @@ class SubmitFeedbackResponse(_message.Message):
     saved: bool
     rating: FeedbackRating
     reason: str
-    def __init__(self, saved: bool = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ...) -> None: ...
+    def __init__(self, saved: _Optional[bool] = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class SubmitGuestFeedbackRequest(_message.Message):
+    __slots__ = ("guest_key", "rating", "reason", "comment", "query_text", "answer_text", "attachments")
+    GUEST_KEY_FIELD_NUMBER: _ClassVar[int]
+    RATING_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    COMMENT_FIELD_NUMBER: _ClassVar[int]
+    QUERY_TEXT_FIELD_NUMBER: _ClassVar[int]
+    ANSWER_TEXT_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
+    guest_key: str
+    rating: FeedbackRating
+    reason: str
+    comment: str
+    query_text: str
+    answer_text: str
+    attachments: _containers.RepeatedCompositeFieldContainer[ChatAttachment]
+    def __init__(self, guest_key: _Optional[str] = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ..., comment: _Optional[str] = ..., query_text: _Optional[str] = ..., answer_text: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachment, _Mapping]]] = ...) -> None: ...
+
+class SubmitGuestFeedbackResponse(_message.Message):
+    __slots__ = ("id", "saved")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    SAVED_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    saved: bool
+    def __init__(self, id: _Optional[str] = ..., saved: _Optional[bool] = ...) -> None: ...

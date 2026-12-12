@@ -13,6 +13,31 @@ service AIService {
   rpc GetConversationHistory(GetConversationHistoryRequest) returns (GetConversationHistoryResponse);
   rpc DeleteConversation(DeleteConversationRequest) returns (DeleteConversationResponse);
   rpc SubmitFeedback(SubmitFeedbackRequest) returns (SubmitFeedbackResponse);
+  rpc SubmitGuestFeedback(SubmitGuestFeedbackRequest) returns (SubmitGuestFeedbackResponse);
+}
+
+enum AttachmentKind {
+  ATTACHMENT_KIND_UNSPECIFIED = 0;
+  ATTACHMENT_KIND_IMAGE = 1;
+  ATTACHMENT_KIND_DOCUMENT = 2;
+}
+
+message ChatAttachment {
+  string id = 1;
+  AttachmentKind kind = 2;
+  string filename = 3;
+  string mime_type = 4;
+  int64 size_bytes = 5;
+  bytes data = 6;
+  string extracted_text = 7;
+}
+
+message ChatAttachmentMeta {
+  string id = 1;
+  AttachmentKind kind = 2;
+  string filename = 3;
+  string mime_type = 4;
+  int64 size_bytes = 5;
 }
 
 message StudentContext {
@@ -47,6 +72,7 @@ message ChatStreamRequest {
   StudentContext context = 4;
   string model = 5;
   string user_id = 6;
+  repeated ChatAttachment attachments = 7;
 }
 
 message ChatStreamResponse {
@@ -94,6 +120,7 @@ message ChatMessage {
   int64 duration_ms = 6;
   FeedbackRating feedback_rating = 7;
   string feedback_reason = 8;
+  repeated ChatAttachmentMeta attachments = 9;
 }
 
 message GetConversationsRequest {
@@ -134,10 +161,26 @@ message SubmitFeedbackRequest {
   FeedbackRating rating = 4;
   string reason = 5;
   string comment = 6;
+  repeated ChatAttachment attachments = 7;
 }
 
 message SubmitFeedbackResponse {
   bool saved = 1;
   FeedbackRating rating = 2;
   string reason = 3;
+}
+
+message SubmitGuestFeedbackRequest {
+  string guest_key = 1;
+  FeedbackRating rating = 2;
+  string reason = 3;
+  string comment = 4;
+  string query_text = 5;
+  string answer_text = 6;
+  repeated ChatAttachment attachments = 7;
+}
+
+message SubmitGuestFeedbackResponse {
+  string id = 1;
+  bool saved = 2;
 }
