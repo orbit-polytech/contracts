@@ -1,12 +1,9 @@
-import datetime
-
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
-from collections.abc import Iterable as _Iterable, Mapping as _Mapping
-from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
+from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Mapping, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
@@ -155,7 +152,7 @@ class CancelGenerationResponse(_message.Message):
     __slots__ = ("cancelled",)
     CANCELLED_FIELD_NUMBER: _ClassVar[int]
     cancelled: bool
-    def __init__(self, cancelled: _Optional[bool] = ...) -> None: ...
+    def __init__(self, cancelled: bool = ...) -> None: ...
 
 class ConversationSummary(_message.Message):
     __slots__ = ("id", "title", "created_at", "updated_at", "messages_count", "last_message_snippet")
@@ -171,7 +168,7 @@ class ConversationSummary(_message.Message):
     updated_at: _timestamp_pb2.Timestamp
     messages_count: int
     last_message_snippet: str
-    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., messages_count: _Optional[int] = ..., last_message_snippet: _Optional[str] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., messages_count: _Optional[int] = ..., last_message_snippet: _Optional[str] = ...) -> None: ...
 
 class ChatMessage(_message.Message):
     __slots__ = ("id", "role", "content", "citations", "created_at", "duration_ms", "feedback_rating", "feedback_reason", "attachments")
@@ -193,7 +190,7 @@ class ChatMessage(_message.Message):
     feedback_rating: FeedbackRating
     feedback_reason: str
     attachments: _containers.RepeatedCompositeFieldContainer[ChatAttachmentMeta]
-    def __init__(self, id: _Optional[str] = ..., role: _Optional[str] = ..., content: _Optional[str] = ..., citations: _Optional[_Iterable[_Union[SourceCitation, _Mapping]]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., duration_ms: _Optional[int] = ..., feedback_rating: _Optional[_Union[FeedbackRating, str]] = ..., feedback_reason: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachmentMeta, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., role: _Optional[str] = ..., content: _Optional[str] = ..., citations: _Optional[_Iterable[_Union[SourceCitation, _Mapping]]] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_ms: _Optional[int] = ..., feedback_rating: _Optional[_Union[FeedbackRating, str]] = ..., feedback_reason: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[ChatAttachmentMeta, _Mapping]]] = ...) -> None: ...
 
 class GetConversationsRequest(_message.Message):
     __slots__ = ("user_id", "limit", "offset")
@@ -243,7 +240,7 @@ class DeleteConversationResponse(_message.Message):
     __slots__ = ("success",)
     SUCCESS_FIELD_NUMBER: _ClassVar[int]
     success: bool
-    def __init__(self, success: _Optional[bool] = ...) -> None: ...
+    def __init__(self, success: bool = ...) -> None: ...
 
 class SubmitFeedbackRequest(_message.Message):
     __slots__ = ("user_id", "conversation_id", "message_id", "rating", "reason", "comment", "attachments")
@@ -271,7 +268,7 @@ class SubmitFeedbackResponse(_message.Message):
     saved: bool
     rating: FeedbackRating
     reason: str
-    def __init__(self, saved: _Optional[bool] = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ...) -> None: ...
+    def __init__(self, saved: bool = ..., rating: _Optional[_Union[FeedbackRating, str]] = ..., reason: _Optional[str] = ...) -> None: ...
 
 class SubmitGuestFeedbackRequest(_message.Message):
     __slots__ = ("guest_key", "rating", "reason", "comment", "query_text", "answer_text", "attachments")
@@ -297,4 +294,4 @@ class SubmitGuestFeedbackResponse(_message.Message):
     SAVED_FIELD_NUMBER: _ClassVar[int]
     id: str
     saved: bool
-    def __init__(self, id: _Optional[str] = ..., saved: _Optional[bool] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., saved: bool = ...) -> None: ...
