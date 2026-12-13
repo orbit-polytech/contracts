@@ -44,6 +44,11 @@ class AIServiceStub(object):
                 request_serializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackRequest.SerializeToString,
                 response_deserializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackResponse.FromString,
                 _registered_method=True)
+        self.SubmitGuestFeedback = channel.unary_unary(
+                '/orbit.ai.v1.AIService/SubmitGuestFeedback',
+                request_serializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackRequest.SerializeToString,
+                response_deserializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackResponse.FromString,
+                _registered_method=True)
 
 
 class AIServiceServicer(object):
@@ -85,6 +90,12 @@ class AIServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SubmitGuestFeedback(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_AIServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -117,6 +128,11 @@ def add_AIServiceServicer_to_server(servicer, server):
                     servicer.SubmitFeedback,
                     request_deserializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackRequest.FromString,
                     response_serializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackResponse.SerializeToString,
+            ),
+            'SubmitGuestFeedback': grpc.unary_unary_rpc_method_handler(
+                    servicer.SubmitGuestFeedback,
+                    request_deserializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackRequest.FromString,
+                    response_serializer=orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -281,6 +297,33 @@ class AIService(object):
             '/orbit.ai.v1.AIService/SubmitFeedback',
             orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackRequest.SerializeToString,
             orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitFeedbackResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SubmitGuestFeedback(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/orbit.ai.v1.AIService/SubmitGuestFeedback',
+            orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackRequest.SerializeToString,
+            orbit_dot_ai_dot_v1_dot_ai__pb2.SubmitGuestFeedbackResponse.FromString,
             options,
             channel_credentials,
             insecure,

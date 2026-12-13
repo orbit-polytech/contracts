@@ -25,6 +25,7 @@ const (
 	AIService_GetConversationHistory_FullMethodName = "/orbit.ai.v1.AIService/GetConversationHistory"
 	AIService_DeleteConversation_FullMethodName     = "/orbit.ai.v1.AIService/DeleteConversation"
 	AIService_SubmitFeedback_FullMethodName         = "/orbit.ai.v1.AIService/SubmitFeedback"
+	AIService_SubmitGuestFeedback_FullMethodName    = "/orbit.ai.v1.AIService/SubmitGuestFeedback"
 )
 
 // AIServiceClient is the client API for AIService service.
@@ -37,6 +38,7 @@ type AIServiceClient interface {
 	GetConversationHistory(ctx context.Context, in *GetConversationHistoryRequest, opts ...grpc.CallOption) (*GetConversationHistoryResponse, error)
 	DeleteConversation(ctx context.Context, in *DeleteConversationRequest, opts ...grpc.CallOption) (*DeleteConversationResponse, error)
 	SubmitFeedback(ctx context.Context, in *SubmitFeedbackRequest, opts ...grpc.CallOption) (*SubmitFeedbackResponse, error)
+	SubmitGuestFeedback(ctx context.Context, in *SubmitGuestFeedbackRequest, opts ...grpc.CallOption) (*SubmitGuestFeedbackResponse, error)
 }
 
 type aIServiceClient struct {
@@ -116,6 +118,16 @@ func (c *aIServiceClient) SubmitFeedback(ctx context.Context, in *SubmitFeedback
 	return out, nil
 }
 
+func (c *aIServiceClient) SubmitGuestFeedback(ctx context.Context, in *SubmitGuestFeedbackRequest, opts ...grpc.CallOption) (*SubmitGuestFeedbackResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubmitGuestFeedbackResponse)
+	err := c.cc.Invoke(ctx, AIService_SubmitGuestFeedback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AIServiceServer is the server API for AIService service.
 // All implementations must embed UnimplementedAIServiceServer
 // for forward compatibility.
@@ -126,6 +138,7 @@ type AIServiceServer interface {
 	GetConversationHistory(context.Context, *GetConversationHistoryRequest) (*GetConversationHistoryResponse, error)
 	DeleteConversation(context.Context, *DeleteConversationRequest) (*DeleteConversationResponse, error)
 	SubmitFeedback(context.Context, *SubmitFeedbackRequest) (*SubmitFeedbackResponse, error)
+	SubmitGuestFeedback(context.Context, *SubmitGuestFeedbackRequest) (*SubmitGuestFeedbackResponse, error)
 	mustEmbedUnimplementedAIServiceServer()
 }
 
@@ -153,6 +166,9 @@ func (UnimplementedAIServiceServer) DeleteConversation(context.Context, *DeleteC
 }
 func (UnimplementedAIServiceServer) SubmitFeedback(context.Context, *SubmitFeedbackRequest) (*SubmitFeedbackResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SubmitFeedback not implemented")
+}
+func (UnimplementedAIServiceServer) SubmitGuestFeedback(context.Context, *SubmitGuestFeedbackRequest) (*SubmitGuestFeedbackResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SubmitGuestFeedback not implemented")
 }
 func (UnimplementedAIServiceServer) mustEmbedUnimplementedAIServiceServer() {}
 func (UnimplementedAIServiceServer) testEmbeddedByValue()                   {}
@@ -276,6 +292,24 @@ func _AIService_SubmitFeedback_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AIService_SubmitGuestFeedback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitGuestFeedbackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AIServiceServer).SubmitGuestFeedback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AIService_SubmitGuestFeedback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AIServiceServer).SubmitGuestFeedback(ctx, req.(*SubmitGuestFeedbackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AIService_ServiceDesc is the grpc.ServiceDesc for AIService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -302,6 +336,10 @@ var AIService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SubmitFeedback",
 			Handler:    _AIService_SubmitFeedback_Handler,
+		},
+		{
+			MethodName: "SubmitGuestFeedback",
+			Handler:    _AIService_SubmitGuestFeedback_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{
