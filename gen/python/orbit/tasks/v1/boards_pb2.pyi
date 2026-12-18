@@ -248,18 +248,26 @@ class CreateInviteResponse(_message.Message):
     def __init__(self, invite: _Optional[_Union[BoardInvite, _Mapping]] = ..., code: _Optional[str] = ...) -> None: ...
 
 class ListInvitesRequest(_message.Message):
-    __slots__ = ("user_id", "board_id")
+    __slots__ = ("user_id", "board_id", "include_inactive", "page_size", "page_token")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_INACTIVE_FIELD_NUMBER: _ClassVar[int]
+    PAGE_SIZE_FIELD_NUMBER: _ClassVar[int]
+    PAGE_TOKEN_FIELD_NUMBER: _ClassVar[int]
     user_id: str
     board_id: str
-    def __init__(self, user_id: _Optional[str] = ..., board_id: _Optional[str] = ...) -> None: ...
+    include_inactive: bool
+    page_size: int
+    page_token: str
+    def __init__(self, user_id: _Optional[str] = ..., board_id: _Optional[str] = ..., include_inactive: bool = ..., page_size: _Optional[int] = ..., page_token: _Optional[str] = ...) -> None: ...
 
 class ListInvitesResponse(_message.Message):
-    __slots__ = ("invites",)
+    __slots__ = ("invites", "next_page_token")
     INVITES_FIELD_NUMBER: _ClassVar[int]
+    NEXT_PAGE_TOKEN_FIELD_NUMBER: _ClassVar[int]
     invites: _containers.RepeatedCompositeFieldContainer[BoardInvite]
-    def __init__(self, invites: _Optional[_Iterable[_Union[BoardInvite, _Mapping]]] = ...) -> None: ...
+    next_page_token: str
+    def __init__(self, invites: _Optional[_Iterable[_Union[BoardInvite, _Mapping]]] = ..., next_page_token: _Optional[str] = ...) -> None: ...
 
 class RevokeInviteRequest(_message.Message):
     __slots__ = ("user_id", "board_id", "invite_id")

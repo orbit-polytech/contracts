@@ -19,12 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	GroupTaskService_CreateGroupTask_FullMethodName      = "/orbit.tasks.v1.GroupTaskService/CreateGroupTask"
-	GroupTaskService_GetGroupTask_FullMethodName         = "/orbit.tasks.v1.GroupTaskService/GetGroupTask"
-	GroupTaskService_ListGroupTasks_FullMethodName       = "/orbit.tasks.v1.GroupTaskService/ListGroupTasks"
-	GroupTaskService_UpdateGroupTask_FullMethodName      = "/orbit.tasks.v1.GroupTaskService/UpdateGroupTask"
-	GroupTaskService_DeleteGroupTask_FullMethodName      = "/orbit.tasks.v1.GroupTaskService/DeleteGroupTask"
-	GroupTaskService_SetMyGroupTaskStatus_FullMethodName = "/orbit.tasks.v1.GroupTaskService/SetMyGroupTaskStatus"
+	GroupTaskService_CreateGroupTask_FullMethodName          = "/orbit.tasks.v1.GroupTaskService/CreateGroupTask"
+	GroupTaskService_GetGroupTask_FullMethodName             = "/orbit.tasks.v1.GroupTaskService/GetGroupTask"
+	GroupTaskService_ListGroupTasks_FullMethodName           = "/orbit.tasks.v1.GroupTaskService/ListGroupTasks"
+	GroupTaskService_UpdateGroupTask_FullMethodName          = "/orbit.tasks.v1.GroupTaskService/UpdateGroupTask"
+	GroupTaskService_DeleteGroupTask_FullMethodName          = "/orbit.tasks.v1.GroupTaskService/DeleteGroupTask"
+	GroupTaskService_SetMyGroupTaskStatus_FullMethodName     = "/orbit.tasks.v1.GroupTaskService/SetMyGroupTaskStatus"
+	GroupTaskService_ListGroupTaskCompletions_FullMethodName = "/orbit.tasks.v1.GroupTaskService/ListGroupTaskCompletions"
 )
 
 // GroupTaskServiceClient is the client API for GroupTaskService service.
@@ -37,6 +38,7 @@ type GroupTaskServiceClient interface {
 	UpdateGroupTask(ctx context.Context, in *UpdateGroupTaskRequest, opts ...grpc.CallOption) (*UpdateGroupTaskResponse, error)
 	DeleteGroupTask(ctx context.Context, in *DeleteGroupTaskRequest, opts ...grpc.CallOption) (*DeleteGroupTaskResponse, error)
 	SetMyGroupTaskStatus(ctx context.Context, in *SetMyGroupTaskStatusRequest, opts ...grpc.CallOption) (*SetMyGroupTaskStatusResponse, error)
+	ListGroupTaskCompletions(ctx context.Context, in *ListGroupTaskCompletionsRequest, opts ...grpc.CallOption) (*ListGroupTaskCompletionsResponse, error)
 }
 
 type groupTaskServiceClient struct {
@@ -107,6 +109,16 @@ func (c *groupTaskServiceClient) SetMyGroupTaskStatus(ctx context.Context, in *S
 	return out, nil
 }
 
+func (c *groupTaskServiceClient) ListGroupTaskCompletions(ctx context.Context, in *ListGroupTaskCompletionsRequest, opts ...grpc.CallOption) (*ListGroupTaskCompletionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListGroupTaskCompletionsResponse)
+	err := c.cc.Invoke(ctx, GroupTaskService_ListGroupTaskCompletions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GroupTaskServiceServer is the server API for GroupTaskService service.
 // All implementations must embed UnimplementedGroupTaskServiceServer
 // for forward compatibility.
@@ -117,6 +129,7 @@ type GroupTaskServiceServer interface {
 	UpdateGroupTask(context.Context, *UpdateGroupTaskRequest) (*UpdateGroupTaskResponse, error)
 	DeleteGroupTask(context.Context, *DeleteGroupTaskRequest) (*DeleteGroupTaskResponse, error)
 	SetMyGroupTaskStatus(context.Context, *SetMyGroupTaskStatusRequest) (*SetMyGroupTaskStatusResponse, error)
+	ListGroupTaskCompletions(context.Context, *ListGroupTaskCompletionsRequest) (*ListGroupTaskCompletionsResponse, error)
 	mustEmbedUnimplementedGroupTaskServiceServer()
 }
 
@@ -144,6 +157,9 @@ func (UnimplementedGroupTaskServiceServer) DeleteGroupTask(context.Context, *Del
 }
 func (UnimplementedGroupTaskServiceServer) SetMyGroupTaskStatus(context.Context, *SetMyGroupTaskStatusRequest) (*SetMyGroupTaskStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetMyGroupTaskStatus not implemented")
+}
+func (UnimplementedGroupTaskServiceServer) ListGroupTaskCompletions(context.Context, *ListGroupTaskCompletionsRequest) (*ListGroupTaskCompletionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGroupTaskCompletions not implemented")
 }
 func (UnimplementedGroupTaskServiceServer) mustEmbedUnimplementedGroupTaskServiceServer() {}
 func (UnimplementedGroupTaskServiceServer) testEmbeddedByValue()                          {}
@@ -274,6 +290,24 @@ func _GroupTaskService_SetMyGroupTaskStatus_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GroupTaskService_ListGroupTaskCompletions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGroupTaskCompletionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupTaskServiceServer).ListGroupTaskCompletions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GroupTaskService_ListGroupTaskCompletions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupTaskServiceServer).ListGroupTaskCompletions(ctx, req.(*ListGroupTaskCompletionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // GroupTaskService_ServiceDesc is the grpc.ServiceDesc for GroupTaskService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -304,6 +338,10 @@ var GroupTaskService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetMyGroupTaskStatus",
 			Handler:    _GroupTaskService_SetMyGroupTaskStatus_Handler,
+		},
+		{
+			MethodName: "ListGroupTaskCompletions",
+			Handler:    _GroupTaskService_ListGroupTaskCompletions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

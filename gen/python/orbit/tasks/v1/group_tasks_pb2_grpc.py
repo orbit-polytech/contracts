@@ -44,6 +44,11 @@ class GroupTaskServiceStub(object):
                 request_serializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusRequest.SerializeToString,
                 response_deserializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusResponse.FromString,
                 _registered_method=True)
+        self.ListGroupTaskCompletions = channel.unary_unary(
+                '/orbit.tasks.v1.GroupTaskService/ListGroupTaskCompletions',
+                request_serializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsRequest.SerializeToString,
+                response_deserializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsResponse.FromString,
+                _registered_method=True)
 
 
 class GroupTaskServiceServicer(object):
@@ -85,6 +90,12 @@ class GroupTaskServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListGroupTaskCompletions(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_GroupTaskServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -117,6 +128,11 @@ def add_GroupTaskServiceServicer_to_server(servicer, server):
                     servicer.SetMyGroupTaskStatus,
                     request_deserializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusRequest.FromString,
                     response_serializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusResponse.SerializeToString,
+            ),
+            'ListGroupTaskCompletions': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListGroupTaskCompletions,
+                    request_deserializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsRequest.FromString,
+                    response_serializer=orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -281,6 +297,33 @@ class GroupTaskService(object):
             '/orbit.tasks.v1.GroupTaskService/SetMyGroupTaskStatus',
             orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusRequest.SerializeToString,
             orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.SetMyGroupTaskStatusResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListGroupTaskCompletions(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/orbit.tasks.v1.GroupTaskService/ListGroupTaskCompletions',
+            orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsRequest.SerializeToString,
+            orbit_dot_tasks_dot_v1_dot_group__tasks__pb2.ListGroupTaskCompletionsResponse.FromString,
             options,
             channel_credentials,
             insecure,
