@@ -161,10 +161,16 @@ message CreateInviteResponse {
 message ListInvitesRequest {
   string user_id = 1;
   string board_id = 2;
+  // По умолчанию возвращаются только активные приглашения (не отозванные,
+  // не просроченные и не исчерпанные).
+  bool include_inactive = 3;
+  int32 page_size = 4;
+  string page_token = 5;
 }
 
 message ListInvitesResponse {
   repeated BoardInvite invites = 1;
+  string next_page_token = 2;
 }
 
 message RevokeInviteRequest {

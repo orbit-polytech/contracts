@@ -24,6 +24,18 @@ message GroupTask {
   google.protobuf.Timestamp my_completed_at = 10;
   google.protobuf.Timestamp created_at = 11;
   google.protobuf.Timestamp updated_at = 12;
+  // Сколько участников доски отметили задачу выполненной.
+  int32 done_count = 13;
+  // Сколько участников доски взяли задачу в работу.
+  int32 in_progress_count = 14;
+}
+
+// Индивидуальное выполнение групповой задачи одним участником.
+message GroupTaskCompletion {
+  string user_id = 1;
+  TaskStatus status = 2;
+  google.protobuf.Timestamp completed_at = 3;
+  google.protobuf.Timestamp updated_at = 4;
 }
 
 message CreateGroupTaskRequest {
@@ -51,6 +63,7 @@ message GetGroupTaskResponse {
 
 message ListGroupTasksRequest {
   string user_id = 1;
+  // Пустое значение означает задачи всех досок, в которых состоит пользователь.
   string board_id = 2;
   // Фильтр по собственному статусу пользователя.
   optional TaskStatus my_status = 3;
@@ -88,6 +101,20 @@ message DeleteGroupTaskRequest {
 
 message DeleteGroupTaskResponse {}
 
+message ListGroupTaskCompletionsRequest {
+  string user_id = 1;
+  string id = 2;
+  // Допустимы TASK_STATUS_IN_PROGRESS и TASK_STATUS_DONE.
+  optional TaskStatus status = 3;
+  int32 page_size = 4;
+  string page_token = 5;
+}
+
+message ListGroupTaskCompletionsResponse {
+  repeated GroupTaskCompletion completions = 1;
+  string next_page_token = 2;
+}
+
 message SetMyGroupTaskStatusRequest {
   string user_id = 1;
   string id = 2;
@@ -105,4 +132,5 @@ service GroupTaskService {
   rpc UpdateGroupTask(UpdateGroupTaskRequest) returns (UpdateGroupTaskResponse);
   rpc DeleteGroupTask(DeleteGroupTaskRequest) returns (DeleteGroupTaskResponse);
   rpc SetMyGroupTaskStatus(SetMyGroupTaskStatusRequest) returns (SetMyGroupTaskStatusResponse);
+  rpc ListGroupTaskCompletions(ListGroupTaskCompletionsRequest) returns (ListGroupTaskCompletionsResponse);
 }
